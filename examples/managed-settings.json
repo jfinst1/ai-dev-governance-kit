@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Read repository files",
+      "Search repository text",
+      "Create or modify markdown documentation",
+      "Create or modify example configuration files",
+      "Draft pull request summaries",
+      "Suggest test cases",
+      "Summarize diffs for review"
+    ],
+    "deny": [
+      "Commit directly to protected branches",
+      "Bypass pull request review",
+      "Modify secrets or credential stores",
+      "Change deployment credentials or production environment configuration",
+      "Alter generated artifacts designated as restricted",
+      "Modify compliance, audit, or certification records",
+      "Disable tests, branch protections, or security checks",
+      "Perform destructive operations without explicit human approval"
+    ]
+  },
+  "review_policy": {
+    "human_review_required": true,
+    "protected_branch_direct_write": false,
+    "sensitive_paths_require_extra_review": true
+  },
+  "notes": [
+    "This is an example managed settings file for team rollout.",
+    "Adapt deny rules and permissions to your environment.",
+    "Treat this as a baseline, not a universal policy."
+  ]
+}

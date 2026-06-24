@@ -1,0 +1,37 @@
+name: claude-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  ai_review_assist:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up review context
+        run: |
+          echo "Preparing AI-assisted review context"
+          echo "This workflow is designed to assist human reviewers, not replace them."
+
+      - name: Run AI review helper
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          echo "Example placeholder for Claude Code or equivalent review invocation"
+          echo "Expected behavior:"
+          echo "- summarize PR scope"
+          echo "- identify likely correctness, security, and maintainability concerns"
+          echo "- highlight testing gaps"
+          echo "- post findings for human review"
+
+      - name: Post review reminder
+        run: |
+          echo "Human review remains required before merge."
